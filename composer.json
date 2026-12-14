@@ -1,0 +1,84 @@
+{
+    "name": "laravel/laravel",
+    "type": "project",
+    "description": "The Laravel Framework.",
+    "keywords": ["framework", "laravel"],
+    "license": "MIT",
+    "require": {
+        "php": "^8.5",
+        "doctrine/dbal": "^4.0",
+        "guzzlehttp/guzzle": "^7.9",
+        "laravel/framework": "^13.0",
+        "laravel/mcp": "^1.3",
+        "laravel/sanctum": "^4.5",
+        "laravel/tinker": "^3.0"
+    },
+    "require-dev": {
+        "fakerphp/faker": "^1.24",
+        "laravel/sail": "^1.21",
+        "mockery/mockery": "^1.6",
+        "nunomaduro/collision": "^8.8",
+        "phpunit/phpunit": "^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ],
+        "post-root-package-install": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+        ],
+        "post-create-project-cmd": [
+            "@php artisan key:generate --ansi"
+        ],
+        "phpunit": "phpunit -c phpunit.xml",
+        "test": "@phpunit --exclude-group=bonus",
+        "test+bonus": "@phpunit",
+        "test:migrations": "@test --group=migrations",
+        "test:migrations:movies": "@test --group=migrations:movies",
+        "test:migrations:reviews": "@test --group=migrations:reviews",
+        "test:populate": "@test --group=populate",
+        "test:api": "@test --group=api",
+        "test:api:create": "@test --group=api:create",
+        "test:api:show": "@test --group=api:show",
+        "test:api:list": "@test --group=api:list",
+        "test:api:filter": "@test --group=api:filter",
+        "test:api:pagination": "@test --group=api:pagination",
+        "test:api:update": "@test --group=api:update",
+        "test:api:delete": "@test --group=api:delete",
+        "test:api:validate": "@test --group=api:validate",
+        "test:sorting": "@test --group=sorting",
+        "test:config": "@test --group=config",
+        "test:middleware": "@test --group=middleware",
+        "test:relation": "@test --group=relation",
+        "test:review:create": "@test --group=review:create",
+        "test:review:show": "@test --group=review:show",
+        "test:review:list": "@test --group=review:list",
+        "test:review:update": "@test --group=review:update",
+        "test:review:delete": "@test --group=review:delete"
+    },
+    "extra": {
+        "laravel": {
+            "dont-discover": []
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

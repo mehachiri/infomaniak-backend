@@ -1,0 +1,462 @@
+ Image sail-8.5/app Building 
+ Image sail-8.5/app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.39kB done
+#1 DONE 0.0s
+
+#2 [laravel_test internal] load build definition from Dockerfile
+#2 transferring dockerfile: 3.67kB done
+#2 DONE 0.0s
+
+#3 [queue internal] load metadata for docker.io/library/ubuntu:24.04
+#3 DONE 0.9s
+
+#4 [queue internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [laravel_test  1/14] FROM docker.io/library/ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+#5 DONE 0.0s
+
+#6 [queue  2/14] WORKDIR /var/www/html
+#6 CACHED
+
+#7 [queue internal] load build context
+#7 transferring context: 99B done
+#7 DONE 0.0s
+
+#8 [laravel_test  3/14] RUN ln -snf /usr/share/zoneinfo/UTC /etc/localtime && echo UTC > /etc/timezone
+#8 DONE 0.1s
+
+#9 [laravel_test  4/14] RUN echo "Acquire::http::Pipeline-Depth 0;" > /etc/apt/apt.conf.d/99custom &&     echo "Acquire::http::No-Cache true;" >> /etc/apt/apt.conf.d/99custom &&     echo "Acquire::BrokenProxy    true;" >> /etc/apt/apt.conf.d/99custom
+#9 DONE 0.2s
+
+#10 [queue  5/14] RUN apt-get update && apt-get upgrade -y     && mkdir -p /etc/apt/keyrings     && apt-get install -y gnupg gosu curl ca-certificates zip unzip git supervisor sqlite3 libcap2-bin libpng-dev python3 dnsutils librsvg2-bin fswatch ffmpeg nano     && curl -sS 'https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xb8dc7e53946656efbce4c1dd71daeaab4ad4cab6' | gpg --dearmor | tee /etc/apt/keyrings/ppa_ondrej_php.gpg > /dev/null     && echo "deb [signed-by=/etc/apt/keyrings/ppa_ondrej_php.gpg] https://ppa.launchpadcontent.net/ondrej/php/ubuntu noble main" > /etc/apt/sources.list.d/ppa_ondrej_php.list     && apt-get update     && apt-get install -y         libgd3         php8.5-cli         php8.5-dev         php8.5-pgsql         php8.5-sqlite3         php8.5-gd         php8.5-curl         php8.5-mongodb         php8.5-imap         php8.5-mysql         php8.5-mbstring         php8.5-xml         php8.5-zip         php8.5-bcmath         php8.5-soap         php8.5-intl         php8.5-readline         php8.5-ldap         php8.5-msgpack         php8.5-igbinary         php8.5-redis         php8.5-swoole         php8.5-memcached         php8.5-pcov         php8.5-imagick         php8.5-xdebug     && curl -sLS https://getcomposer.org/installer | php -- --install-dir=/usr/bin/ --filename=composer     && curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg     && echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_24.x nodistro main" > /etc/apt/sources.list.d/nodesource.list     && apt-get update     && apt-get install -y nodejs     && npm install -g npm pnpm bun corepack     && corepack enable     && corepack prepare yarn@stable --activate     && npx -y playwright install-deps     && curl -sS https://www.postgresql.org/media/keys/ACCC4CF8.asc | gpg --dearmor | tee /etc/apt/keyrings/pgdg.gpg > /dev/null     && echo "deb [signed-by=/etc/apt/keyrings/pgdg.gpg] http://apt.postgresql.org/pub/repos/apt noble-pgdg main" > /etc/apt/sources.list.d/pgdg.list     && apt-get update     && apt-get install -y mysql-client     && apt-get install -y postgresql-client-18     && apt-get -y autoremove     && apt-get clean     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
+#10 0.287 Get:1 http://ports.ubuntu.com/ubuntu-ports noble InRelease [256 kB]
+#10 0.722 Get:2 http://ports.ubuntu.com/ubuntu-ports noble-updates InRelease [126 kB]
+#10 0.800 Get:3 http://ports.ubuntu.com/ubuntu-ports noble-backports InRelease [126 kB]
+#10 0.893 Get:4 http://ports.ubuntu.com/ubuntu-ports noble-security InRelease [126 kB]
+#10 0.981 Get:5 http://ports.ubuntu.com/ubuntu-ports noble/restricted arm64 Packages [113 kB]
+#10 1.082 Get:6 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 Packages [1776 kB]
+#10 1.424 Get:7 http://ports.ubuntu.com/ubuntu-ports noble/multiverse arm64 Packages [274 kB]
+#10 1.497 Get:8 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 Packages [19.0 MB]
+#10 2.646 Get:9 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 Packages [1991 kB]
+#10 2.948 Get:10 http://ports.ubuntu.com/ubuntu-ports noble-updates/restricted arm64 Packages [3768 kB]
+#10 3.181 Get:11 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 Packages [2309 kB]
+#10 3.359 Get:12 http://ports.ubuntu.com/ubuntu-ports noble-updates/multiverse arm64 Packages [114 kB]
+#10 3.450 Get:13 http://ports.ubuntu.com/ubuntu-ports noble-backports/multiverse arm64 Packages [669 B]
+#10 3.516 Get:14 http://ports.ubuntu.com/ubuntu-ports noble-backports/universe arm64 Packages [36.3 kB]
+#10 3.578 Get:15 http://ports.ubuntu.com/ubuntu-ports noble-backports/main arm64 Packages [49.0 kB]
+#10 3.664 Get:16 http://ports.ubuntu.com/ubuntu-ports noble-security/main arm64 Packages [1695 kB]
+#10 3.867 Get:17 http://ports.ubuntu.com/ubuntu-ports noble-security/restricted arm64 Packages [3639 kB]
+#10 4.296 Get:18 http://ports.ubuntu.com/ubuntu-ports noble-security/universe arm64 Packages [1745 kB]
+#10 4.511 Get:19 http://ports.ubuntu.com/ubuntu-ports noble-security/multiverse arm64 Packages [122 kB]
+#10 4.522 Fetched 37.3 MB in 4s (8523 kB/s)
+#10 4.522 Reading package lists...
+#10 5.080 Reading package lists...
+#10 5.600 Building dependency tree...
+#10 5.717 Reading state information...
+#10 5.740 Calculating upgrade...
+#10 5.884 The following packages will be upgraded:
+#10 5.885   bsdutils libblkid1 libmount1 libsmartcols1 libssl3t64 libuuid1 libzstd1
+#10 5.885   mount util-linux
+#10 6.065 9 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+#10 6.065 Need to get 3801 kB of archives.
+#10 6.065 After this operation, 1024 B of additional disk space will be used.
+#10 6.065 Get:1 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 bsdutils arm64 1:2.39.3-9ubuntu6.7 [99.2 kB]
+#10 6.374 Get:2 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 util-linux arm64 2.39.3-9ubuntu6.7 [1116 kB]
+#10 6.925 Get:3 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 mount arm64 2.39.3-9ubuntu6.7 [116 kB]
+#10 7.024 Get:4 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libblkid1 arm64 2.39.3-9ubuntu6.7 [124 kB]
+#10 7.096 Get:5 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libmount1 arm64 2.39.3-9ubuntu6.7 [134 kB]
+#10 7.176 Get:6 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libsmartcols1 arm64 2.39.3-9ubuntu6.7 [65.9 kB]
+#10 7.279 Get:7 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libssl3t64 arm64 3.0.13-0ubuntu3.18 [1838 kB]
+#10 7.550 Get:8 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libuuid1 arm64 2.39.3-9ubuntu6.7 [36.9 kB]
+#10 7.664 Get:9 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libzstd1 arm64 1.5.5+dfsg2-2ubuntu0.1 [272 kB]
+#10 7.761 debconf: delaying package configuration, since apt-utils is not installed
+#10 7.774 Fetched 3801 kB in 2s (2135 kB/s)
+#10 7.781 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4376 files and directories currently installed.)
+#10 7.784 Preparing to unpack .../bsdutils_1%3a2.39.3-9ubuntu6.7_arm64.deb ...
+#10 7.787 Unpacking bsdutils (1:2.39.3-9ubuntu6.7) over (1:2.39.3-9ubuntu6.6) ...
+#10 7.814 Setting up bsdutils (1:2.39.3-9ubuntu6.7) ...
+#10 7.824 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4376 files and directories currently installed.)
+#10 7.826 Preparing to unpack .../util-linux_2.39.3-9ubuntu6.7_arm64.deb ...
+#10 7.829 Unpacking util-linux (2.39.3-9ubuntu6.7) over (2.39.3-9ubuntu6.6) ...
+#10 7.961 Setting up util-linux (2.39.3-9ubuntu6.7) ...
+#10 8.018 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4376 files and directories currently installed.)
+#10 8.020 Preparing to unpack .../mount_2.39.3-9ubuntu6.7_arm64.deb ...
+#10 8.023 Unpacking mount (2.39.3-9ubuntu6.7) over (2.39.3-9ubuntu6.6) ...
+#10 8.043 Preparing to unpack .../libblkid1_2.39.3-9ubuntu6.7_arm64.deb ...
+#10 8.047 Unpacking libblkid1:arm64 (2.39.3-9ubuntu6.7) over (2.39.3-9ubuntu6.6) ...
+#10 8.062 Setting up libblkid1:arm64 (2.39.3-9ubuntu6.7) ...
+#10 8.073 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4376 files and directories currently installed.)
+#10 8.075 Preparing to unpack .../libmount1_2.39.3-9ubuntu6.7_arm64.deb ...
+#10 8.078 Unpacking libmount1:arm64 (2.39.3-9ubuntu6.7) over (2.39.3-9ubuntu6.6) ...
+#10 8.093 Setting up libmount1:arm64 (2.39.3-9ubuntu6.7) ...
+#10 8.104 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4376 files and directories currently installed.)
+#10 8.106 Preparing to unpack .../libsmartcols1_2.39.3-9ubuntu6.7_arm64.deb ...
+#10 8.108 Unpacking libsmartcols1:arm64 (2.39.3-9ubuntu6.7) over (2.39.3-9ubuntu6.6) ...
+#10 8.121 Setting up libsmartcols1:arm64 (2.39.3-9ubuntu6.7) ...
+#10 8.134 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4376 files and directories currently installed.)
+#10 8.136 Preparing to unpack .../libssl3t64_3.0.13-0ubuntu3.18_arm64.deb ...
+#10 8.139 Unpacking libssl3t64:arm64 (3.0.13-0ubuntu3.18) over (3.0.13-0ubuntu3.16) ...
+#10 8.192 Setting up libssl3t64:arm64 (3.0.13-0ubuntu3.18) ...
+#10 8.202 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4376 files and directories currently installed.)
+#10 8.204 Preparing to unpack .../libuuid1_2.39.3-9ubuntu6.7_arm64.deb ...
+#10 8.207 Unpacking libuuid1:arm64 (2.39.3-9ubuntu6.7) over (2.39.3-9ubuntu6.6) ...
+#10 8.218 Setting up libuuid1:arm64 (2.39.3-9ubuntu6.7) ...
+#10 8.228 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4376 files and directories currently installed.)
+#10 8.230 Preparing to unpack .../libzstd1_1.5.5+dfsg2-2ubuntu0.1_arm64.deb ...
+#10 8.232 Unpacking libzstd1:arm64 (1.5.5+dfsg2-2ubuntu0.1) over (1.5.5+dfsg2-2build1.1) ...
+#10 8.249 Setting up libzstd1:arm64 (1.5.5+dfsg2-2ubuntu0.1) ...
+#10 8.254 Setting up mount (2.39.3-9ubuntu6.7) ...
+#10 8.257 Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+#10 8.272 Reading package lists...
+#10 8.772 Building dependency tree...
+#10 8.891 Reading state information...
+#10 9.030 The following additional packages will be installed:
+#10 9.030   adduser adwaita-icon-theme alsa-topology-conf alsa-ucm-conf at-spi2-common
+#10 9.030   at-spi2-core bind9-dnsutils bind9-host bind9-libs dbus dbus-bin dbus-daemon
+#10 9.030   dbus-session-bus-common dbus-system-bus-common dbus-user-session
+#10 9.030   dconf-gsettings-backend dconf-service dirmngr dmsetup fontconfig
+#10 9.030   fontconfig-config fonts-dejavu-core fonts-dejavu-mono
+#10 9.030   gir1.2-girepository-2.0 gir1.2-glib-2.0 git-man gnupg-l10n gnupg-utils gpg
+#10 9.030   gpg-agent gpg-wks-client gpgconf gpgsm gsettings-desktop-schemas
+#10 9.030   gtk-update-icon-cache hicolor-icon-theme humanity-icon-theme keyboxd
+#10 9.030   krb5-locales less libaacs0 libaom3 libapparmor1 libargon2-1 libasound2-data
+#10 9.030   libasound2t64 libass9 libasyncns0 libatk-bridge2.0-0t64 libatk1.0-0t64
+#10 9.030   libatspi2.0-0t64 libavahi-client3 libavahi-common-data libavahi-common3
+#10 9.030   libavc1394-0 libavcodec60 libavdevice60 libavfilter9 libavformat60
+#10 9.030   libavutil58 libbdplus0 libblas3 libbluray2 libbrotli1 libbs2b0 libbsd0
+#10 9.030   libc-dev-bin libc-devtools libc6-dev libcaca0 libcairo-gobject2 libcairo2
+#10 9.030   libcbor0.10 libcdio-cdda2t64 libcdio-paranoia2t64 libcdio19t64
+#10 9.030   libchromaprint1 libcjson1 libcodec2-1.2 libcolord2 libcrypt-dev
+#10 9.030   libcryptsetup12 libcups2t64 libcurl3t64-gnutls libcurl4t64 libdatrie1
+#10 9.030   libdav1d7 libdbus-1-3 libdc1394-25 libdconf1 libdecor-0-0
+#10 9.030   libdecor-0-plugin-1-gtk libdeflate0 libdevmapper1.02.1 libdrm-amdgpu1
+#10 9.030   libdrm-common libdrm2 libedit2 libelf1t64 libepoxy0 liberror-perl libexpat1
+#10 9.030   libfdisk1 libfftw3-double3 libfido2-1 libflac12t64 libflite1 libfontconfig1
+#10 9.030   libfreetype6 libfribidi0 libgbm1 libgd3 libgdbm-compat4t64 libgdbm6t64
+#10 9.030   libgdk-pixbuf-2.0-0 libgdk-pixbuf2.0-bin libgdk-pixbuf2.0-common
+#10 9.030   libgfortran5 libgirepository-1.0-1 libgl1 libgl1-mesa-dri libglib2.0-0t64
+#10 9.030   libglib2.0-data libglvnd0 libglx-mesa0 libglx0 libgme0 libgomp1
+#10 9.030   libgraphite2-3 libgsm1 libgssapi-krb5-2 libgtk-3-0t64 libgtk-3-bin
+#10 9.030   libgtk-3-common libharfbuzz0b libheif-plugin-aomdec libheif-plugin-aomenc
+#10 9.030   libheif1 libhwy1t64 libicu74 libiec61883-0 libjack-jackd2-0 libjbig0
+#10 9.030   libjpeg-turbo8 libjpeg8 libjson-c5 libjxl0.7 libk5crypto3 libkeyutils1
+#10 9.030   libkmod2 libkrb5-3 libkrb5support0 libksba8 liblapack3 liblcms2-2
+#10 9.030   libldap-common libldap2 liblerc4 liblilv-0-0 libllvm20 liblmdb0
+#10 9.030   libmaxminddb0 libmbedcrypto7t64 libmp3lame0 libmpg123-0t64 libmysofa1
+#10 9.030   libnghttp2-14 libnorm1t64 libnss-systemd libnuma1 libogg0 libopenal-data
+#10 9.030   libopenal1 libopenjp2-7 libopenmpt0t64 libopus0 libpam-cap libpam-systemd
+#10 9.030   libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0 libperl5.38t64
+#10 9.030   libpgm-5.3-0t64 libpixman-1-0 libplacebo338 libpng-tools libpng16-16t64
+#10 9.030   libpocketsphinx3 libpostproc57 libpsl5t64 libpulse0 libpython3-stdlib
+#10 9.030   libpython3.12-minimal libpython3.12-stdlib librabbitmq4 librav1e0
+#10 9.030   libraw1394-11 libreadline8t64 librist4 librsvg2-2 librsvg2-common librtmp1
+#10 9.030   librubberband2 libsamplerate0 libsasl2-2 libsasl2-modules
+#10 9.030   libsasl2-modules-db libsdl2-2.0-0 libsensors-config libsensors5 libserd-0-0
+#10 9.030   libsharpyuv0 libshine3 libslang2 libsnappy1v5 libsndfile1 libsndio7.0
+#10 9.030   libsodium23 libsord-0-0 libsoxr0 libspeex1 libsphinxbase3t64 libsqlite3-0
+#10 9.030   libsratom-0-0 libsrt1.5-gnutls libssh-4 libssh-gcrypt-4 libsvtav1enc1d1
+#10 9.030   libswresample4 libswscale7 libsystemd-shared libthai-data libthai0
+#10 9.030   libtheora0 libtiff6 libtwolame0 libudfread0 libunibreak5 libusb-1.0-0
+#10 9.030   libuv1t64 libva-drm2 libva-x11-2 libva2 libvdpau1 libvidstab1.1 libvorbis0a
+#10 9.030   libvorbisenc2 libvorbisfile3 libvpx9 libvulkan1 libwayland-client0
+#10 9.030   libwayland-cursor0 libwayland-egl1 libwebp7 libwebpmux3 libx11-6 libx11-data
+#10 9.030   libx11-xcb1 libx264-164 libx265-199 libxau6 libxcb-dri3-0 libxcb-glx0
+#10 9.030   libxcb-present0 libxcb-randr0 libxcb-render0 libxcb-shape0 libxcb-shm0
+#10 9.030   libxcb-sync1 libxcb-xfixes0 libxcb1 libxcomposite1 libxcursor1 libxdamage1
+#10 9.030   libxdmcp6 libxext6 libxfixes3 libxi6 libxinerama1 libxkbcommon0 libxml2
+#10 9.030   libxmuu1 libxpm4 libxrandr2 libxrender1 libxshmfence1 libxss1 libxtst6
+#10 9.030   libxv1 libxvidcore4 libxxf86vm1 libzimg2 libzix-0-0 libzmq5 libzvbi-common
+#10 9.030   libzvbi0t64 linux-libc-dev manpages manpages-dev media-types mesa-libgallium
+#10 9.030   mesa-va-drivers mesa-vdpau-drivers mesa-vulkan-drivers netbase
+#10 9.030   networkd-dispatcher ocl-icd-libopencl1 openssh-client openssl patch perl
+#10 9.030   perl-modules-5.38 pinentry-curses pocketsphinx-en-us publicsuffix
+#10 9.030   python3-dbus python3-gi python3-minimal python3-pkg-resources python3.12
+#10 9.030   python3.12-minimal readline-common rpcsvc-proto session-migration
+#10 9.031   shared-mime-info systemd systemd-dev systemd-resolved systemd-sysv
+#10 9.031   systemd-timesyncd tzdata ubuntu-mono va-driver-all vdpau-driver-all
+#10 9.031   x11-common xauth xdg-user-dirs xkb-data zlib1g-dev
+#10 9.031 Suggested packages:
+#10 9.031   liblocale-gettext-perl cron quota ecryptfs-utils pinentry-gnome3 tor
+#10 9.031   ffmpeg-doc gettext-base git-daemon-run | git-daemon-sysvinit git-doc
+#10 9.031   git-email git-gui gitk gitweb git-cvs git-mediawiki git-svn parcimonie
+#10 9.031   xloadimage gpg-wks-server scdaemon alsa-utils libasound2-plugins libcuda1
+#10 9.031   libnvcuvid1 libnvidia-encode1 libbluray-bdj glibc-doc colord cups-common
+#10 9.031   libfftw3-bin libfftw3-dev libgd-tools gdbm-l10n low-memory-monitor krb5-doc
+#10 9.031   krb5-user gvfs libheif-plugin-libde265 libheif-plugin-x265
+#10 9.031   libheif-plugin-ffmpegdec libheif-plugin-jpegdec libheif-plugin-jpegenc
+#10 9.031   libheif-plugin-j2kdec libheif-plugin-j2kenc libheif-plugin-rav1e
+#10 9.031   libheif-plugin-svtenc jackd2 liblcms2-utils mmdb-bin libportaudio2
+#10 9.031   opus-tools pulseaudio libraw1394-doc libsasl2-modules-gssapi-mit
+#10 9.031   | libsasl2-modules-gssapi-heimdal libsasl2-modules-ldap libsasl2-modules-otp
+#10 9.031   libsasl2-modules-sql xdg-utils lm-sensors serdi sndiod sordi speex
+#10 9.031   man-browser hunspell iw | wireless-tools opencl-icd keychain libpam-ssh
+#10 9.031   monkeysphere ssh-askpass ed diffutils-doc perl-doc libterm-readline-gnu-perl
+#10 9.031   | libterm-readline-perl-perl make libtap-harness-archive-perl pinentry-doc
+#10 9.031   python3-doc python3-tk python3-venv python-dbus-doc python3-setuptools
+#10 9.031   python3.12-venv python3.12-doc binutils binfmt-support readline-doc
+#10 9.031   sqlite3-doc supervisor-doc systemd-container systemd-homed systemd-userdbd
+#10 9.031   systemd-boot libip4tc2 libqrencode4 libtss2-esys-3.0.2-0 libtss2-mu-4.0.1-0
+#10 9.031   libtss2-rc0 libtss2-tcti-device0 polkitd libvdpau-va-gl1
+#10 9.419 The following NEW packages will be installed:
+#10 9.419   adduser adwaita-icon-theme alsa-topology-conf alsa-ucm-conf at-spi2-common
+#10 9.419   at-spi2-core bind9-dnsutils bind9-host bind9-libs ca-certificates curl dbus
+#10 9.419   dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+#10 9.419   dbus-user-session dconf-gsettings-backend dconf-service dirmngr dmsetup
+#10 9.419   dnsutils ffmpeg fontconfig fontconfig-config fonts-dejavu-core
+#10 9.419   fonts-dejavu-mono fswatch gir1.2-girepository-2.0 gir1.2-glib-2.0 git
+#10 9.419   git-man gnupg gnupg-l10n gnupg-utils gosu gpg gpg-agent gpg-wks-client
+#10 9.419   gpgconf gpgsm gsettings-desktop-schemas gtk-update-icon-cache
+#10 9.419   hicolor-icon-theme humanity-icon-theme keyboxd krb5-locales less libaacs0
+#10 9.419   libaom3 libapparmor1 libargon2-1 libasound2-data libasound2t64 libass9
+#10 9.419   libasyncns0 libatk-bridge2.0-0t64 libatk1.0-0t64 libatspi2.0-0t64
+#10 9.419   libavahi-client3 libavahi-common-data libavahi-common3 libavc1394-0
+#10 9.419   libavcodec60 libavdevice60 libavfilter9 libavformat60 libavutil58 libbdplus0
+#10 9.419   libblas3 libbluray2 libbrotli1 libbs2b0 libbsd0 libc-dev-bin libc-devtools
+#10 9.419   libc6-dev libcaca0 libcairo-gobject2 libcairo2 libcap2-bin libcbor0.10
+#10 9.419   libcdio-cdda2t64 libcdio-paranoia2t64 libcdio19t64 libchromaprint1 libcjson1
+#10 9.419   libcodec2-1.2 libcolord2 libcrypt-dev libcryptsetup12 libcups2t64
+#10 9.419   libcurl3t64-gnutls libcurl4t64 libdatrie1 libdav1d7 libdbus-1-3 libdc1394-25
+#10 9.419   libdconf1 libdecor-0-0 libdecor-0-plugin-1-gtk libdeflate0
+#10 9.419   libdevmapper1.02.1 libdrm-amdgpu1 libdrm-common libdrm2 libedit2 libelf1t64
+#10 9.419   libepoxy0 liberror-perl libexpat1 libfdisk1 libfftw3-double3 libfido2-1
+#10 9.419   libflac12t64 libflite1 libfontconfig1 libfreetype6 libfribidi0 libgbm1
+#10 9.419   libgd3 libgdbm-compat4t64 libgdbm6t64 libgdk-pixbuf-2.0-0
+#10 9.419   libgdk-pixbuf2.0-bin libgdk-pixbuf2.0-common libgfortran5
+#10 9.419   libgirepository-1.0-1 libgl1 libgl1-mesa-dri libglib2.0-0t64 libglib2.0-data
+#10 9.419   libglvnd0 libglx-mesa0 libglx0 libgme0 libgomp1 libgraphite2-3 libgsm1
+#10 9.419   libgssapi-krb5-2 libgtk-3-0t64 libgtk-3-bin libgtk-3-common libharfbuzz0b
+#10 9.419   libheif-plugin-aomdec libheif-plugin-aomenc libheif1 libhwy1t64 libicu74
+#10 9.419   libiec61883-0 libjack-jackd2-0 libjbig0 libjpeg-turbo8 libjpeg8 libjson-c5
+#10 9.419   libjxl0.7 libk5crypto3 libkeyutils1 libkmod2 libkrb5-3 libkrb5support0
+#10 9.419   libksba8 liblapack3 liblcms2-2 libldap-common libldap2 liblerc4 liblilv-0-0
+#10 9.419   libllvm20 liblmdb0 libmaxminddb0 libmbedcrypto7t64 libmp3lame0
+#10 9.419   libmpg123-0t64 libmysofa1 libnghttp2-14 libnorm1t64 libnss-systemd libnuma1
+#10 9.419   libogg0 libopenal-data libopenal1 libopenjp2-7 libopenmpt0t64 libopus0
+#10 9.419   libpam-cap libpam-systemd libpango-1.0-0 libpangocairo-1.0-0
+#10 9.419   libpangoft2-1.0-0 libperl5.38t64 libpgm-5.3-0t64 libpixman-1-0 libplacebo338
+#10 9.419   libpng-dev libpng-tools libpng16-16t64 libpocketsphinx3 libpostproc57
+#10 9.419   libpsl5t64 libpulse0 libpython3-stdlib libpython3.12-minimal
+#10 9.419   libpython3.12-stdlib librabbitmq4 librav1e0 libraw1394-11 libreadline8t64
+#10 9.419   librist4 librsvg2-2 librsvg2-bin librsvg2-common librtmp1 librubberband2
+#10 9.419   libsamplerate0 libsasl2-2 libsasl2-modules libsasl2-modules-db libsdl2-2.0-0
+#10 9.419   libsensors-config libsensors5 libserd-0-0 libsharpyuv0 libshine3 libslang2
+#10 9.419   libsnappy1v5 libsndfile1 libsndio7.0 libsodium23 libsord-0-0 libsoxr0
+#10 9.419   libspeex1 libsphinxbase3t64 libsqlite3-0 libsratom-0-0 libsrt1.5-gnutls
+#10 9.419   libssh-4 libssh-gcrypt-4 libsvtav1enc1d1 libswresample4 libswscale7
+#10 9.419   libsystemd-shared libthai-data libthai0 libtheora0 libtiff6 libtwolame0
+#10 9.419   libudfread0 libunibreak5 libusb-1.0-0 libuv1t64 libva-drm2 libva-x11-2
+#10 9.419   libva2 libvdpau1 libvidstab1.1 libvorbis0a libvorbisenc2 libvorbisfile3
+#10 9.419   libvpx9 libvulkan1 libwayland-client0 libwayland-cursor0 libwayland-egl1
+#10 9.419   libwebp7 libwebpmux3 libx11-6 libx11-data libx11-xcb1 libx264-164
+#10 9.419   libx265-199 libxau6 libxcb-dri3-0 libxcb-glx0 libxcb-present0 libxcb-randr0
+#10 9.419   libxcb-render0 libxcb-shape0 libxcb-shm0 libxcb-sync1 libxcb-xfixes0 libxcb1
+#10 9.419   libxcomposite1 libxcursor1 libxdamage1 libxdmcp6 libxext6 libxfixes3 libxi6
+#10 9.419   libxinerama1 libxkbcommon0 libxml2 libxmuu1 libxpm4 libxrandr2 libxrender1
+#10 9.419   libxshmfence1 libxss1 libxtst6 libxv1 libxvidcore4 libxxf86vm1 libzimg2
+#10 9.419   libzix-0-0 libzmq5 libzvbi-common libzvbi0t64 linux-libc-dev manpages
+#10 9.419   manpages-dev media-types mesa-libgallium mesa-va-drivers mesa-vdpau-drivers
+#10 9.419   mesa-vulkan-drivers nano netbase networkd-dispatcher ocl-icd-libopencl1
+#10 9.420   openssh-client openssl patch perl perl-modules-5.38 pinentry-curses
+#10 9.420   pocketsphinx-en-us publicsuffix python3 python3-dbus python3-gi
+#10 9.420   python3-minimal python3-pkg-resources python3.12 python3.12-minimal
+#10 9.420   readline-common rpcsvc-proto session-migration shared-mime-info sqlite3
+#10 9.420   supervisor systemd systemd-dev systemd-resolved systemd-sysv
+#10 9.420   systemd-timesyncd tzdata ubuntu-mono unzip va-driver-all vdpau-driver-all
+#10 9.420   x11-common xauth xdg-user-dirs xkb-data zip zlib1g-dev
+#10 9.660 0 upgraded, 356 newly installed, 0 to remove and 0 not upgraded.
+#10 9.660 Need to get 232 MB of archives.
+#10 9.660 After this operation, 849 MB of additional disk space will be used.
+#10 9.660 Get:1 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libpython3.12-minimal arm64 3.12.3-1ubuntu0.18 [836 kB]
+#10 10.30 Get:2 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libexpat1 arm64 2.6.1-2ubuntu0.9 [94.4 kB]
+#10 10.40 Get:3 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 python3.12-minimal arm64 3.12.3-1ubuntu0.18 [2235 kB]
+#10 11.19 Get:4 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 python3-minimal arm64 3.12.3-0ubuntu2.1 [27.4 kB]
+#10 11.26 Get:5 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 media-types all 10.1.0 [27.5 kB]
+#10 11.35 Get:6 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 netbase all 6.4 [13.1 kB]
+#10 11.42 Get:7 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 tzdata all 2026f-0ubuntu0.24.04.1 [283 kB]
+#10 11.52 Get:8 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 readline-common all 8.2-4build1 [56.5 kB]
+#10 11.60 Get:9 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libreadline8t64 arm64 8.2-4build1 [153 kB]
+#10 11.71 Get:10 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libsqlite3-0 arm64 3.45.1-1ubuntu2.12 [706 kB]
+#10 11.89 Get:11 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libpython3.12-stdlib arm64 3.12.3-1ubuntu0.18 [2039 kB]
+#10 12.21 Get:12 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 python3.12 arm64 3.12.3-1ubuntu0.18 [651 kB]
+#10 12.29 Get:13 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libpython3-stdlib arm64 3.12.3-0ubuntu2.1 [10.1 kB]
+#10 12.38 Get:14 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 python3 arm64 3.12.3-0ubuntu2.1 [23.0 kB]
+#10 12.45 Get:15 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libapparmor1 arm64 4.0.1really4.0.1-0ubuntu0.24.04.9 [51.9 kB]
+#10 12.52 Get:16 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libargon2-1 arm64 0~20190702+dfsg-4build1 [20.5 kB]
+#10 12.60 Get:17 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libdevmapper1.02.1 arm64 2:1.02.185-3ubuntu3.2 [128 kB]
+#10 12.67 Get:18 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libjson-c5 arm64 0.17-1build1 [36.4 kB]
+#10 12.76 Get:19 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libcryptsetup12 arm64 2:2.7.0-1ubuntu4.2 [261 kB]
+#10 12.87 Get:20 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libfdisk1 arm64 2.39.3-9ubuntu6.7 [142 kB]
+#10 12.97 Get:21 http://ports.ubuntu.com/ubuntu-ports noble-security/main arm64 libkmod2 arm64 31+20240202-2ubuntu7.2 [52.0 kB]
+#10 13.07 Get:22 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libsystemd-shared arm64 255.4-1ubuntu8.19 [2022 kB]
+#10 13.30 Get:23 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 systemd-dev all 255.4-1ubuntu8.19 [108 kB]
+#10 13.40 Get:24 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 systemd arm64 255.4-1ubuntu8.19 [3408 kB]
+#10 13.71 Get:25 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 systemd-sysv arm64 255.4-1ubuntu8.19 [11.9 kB]
+#10 13.81 Get:26 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 perl-modules-5.38 all 5.38.2-3.2ubuntu0.7 [3110 kB]
+#10 14.13 Get:27 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libgdbm6t64 arm64 1.23-5.1build1 [34.4 kB]
+#10 14.36 Get:28 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libgdbm-compat4t64 arm64 1.23-5.1build1 [6578 B]
+#10 14.43 Get:29 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libperl5.38t64 arm64 5.38.2-3.2ubuntu0.7 [4777 kB]
+#10 15.36 Get:30 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 perl arm64 5.38.2-3.2ubuntu0.7 [231 kB]
+#10 15.46 Get:31 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 python3-pkg-resources all 68.1.2-2ubuntu1.2 [168 kB]
+#10 15.59 Get:32 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 supervisor all 4.2.5-1ubuntu0.1 [286 kB]
+#10 15.67 Get:33 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 adduser all 3.137ubuntu1 [101 kB]
+#10 15.77 Get:34 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 openssl arm64 3.0.13-0ubuntu3.18 [984 kB]
+#10 15.99 Get:35 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 ca-certificates all 20261130ubuntu0.24.04.1 [131 kB]
+#10 16.08 Get:36 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libdbus-1-3 arm64 1.14.10-4ubuntu4.1 [210 kB]
+#10 16.30 Get:37 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 dbus-bin arm64 1.14.10-4ubuntu4.1 [38.8 kB]
+#10 16.41 Get:38 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 dbus-session-bus-common all 1.14.10-4ubuntu4.1 [80.5 kB]
+#10 16.50 Get:39 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 dbus-daemon arm64 1.14.10-4ubuntu4.1 [115 kB]
+#10 16.57 Get:40 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 dbus-system-bus-common all 1.14.10-4ubuntu4.1 [81.6 kB]
+#10 16.70 Get:41 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 dbus arm64 1.14.10-4ubuntu4.1 [23.9 kB]
+#10 16.79 Get:42 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libpam-systemd arm64 255.4-1ubuntu8.19 [232 kB]
+#10 16.93 Get:43 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 dbus-user-session arm64 1.14.10-4ubuntu4.1 [9968 B]
+#10 17.02 Get:44 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 dmsetup arm64 2:1.02.185-3ubuntu3.2 [74.7 kB]
+#10 17.09 Get:45 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libglib2.0-0t64 arm64 2.80.0-6ubuntu3.10 [1533 kB]
+#10 17.41 Get:46 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 gir1.2-glib-2.0 arm64 2.80.0-6ubuntu3.10 [182 kB]
+#10 17.50 Get:47 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libgirepository-1.0-1 arm64 1.80.1-1 [81.2 kB]
+#10 17.62 Get:48 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 gir1.2-girepository-2.0 arm64 1.80.1-1 [24.5 kB]
+#10 17.80 Get:49 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 krb5-locales all 1.20.1-6ubuntu2.12 [16.5 kB]
+#10 17.94 Get:50 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 less arm64 590-2ubuntu2.1 [142 kB]
+#10 18.09 Get:51 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libbsd0 arm64 0.12.1-1build1.1 [41.0 kB]
+#10 18.22 Get:52 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libcap2-bin arm64 1:2.66-5ubuntu2.4 [33.5 kB]
+#10 18.29 Get:53 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libelf1t64 arm64 0.190-1.1ubuntu0.2 [58.6 kB]
+#10 18.42 Get:54 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libfribidi0 arm64 1.0.13-3build1 [26.5 kB]
+#10 18.52 Get:55 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libglib2.0-data all 2.80.0-6ubuntu3.10 [50.2 kB]
+#10 18.61 Get:56 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libkrb5support0 arm64 1.20.1-6ubuntu2.12 [36.5 kB]
+#10 18.71 Get:57 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libk5crypto3 arm64 1.20.1-6ubuntu2.12 [85.8 kB]
+#10 18.85 Get:58 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libkeyutils1 arm64 1.6.3-3build1 [9654 B]
+#10 18.96 Get:59 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libkrb5-3 arm64 1.20.1-6ubuntu2.12 [350 kB]
+#10 19.17 Get:60 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libgssapi-krb5-2 arm64 1.20.1-6ubuntu2.12 [142 kB]
+#10 19.28 Get:61 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libicu74 arm64 74.2-1ubuntu3.3 [10.8 MB]
+#10 20.76 Get:62 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libnss-systemd arm64 255.4-1ubuntu8.19 [155 kB]
+#10 20.88 Get:63 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libpam-cap arm64 1:2.66-5ubuntu2.4 [12.5 kB]
+#10 20.99 Get:64 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libslang2 arm64 2.3.3-3ubuntu0.1 [477 kB]
+#10 21.08 Get:65 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libxml2 arm64 2.9.14+dfsg-1.3ubuntu3.10 [736 kB]
+#10 21.22 Get:66 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 python3-dbus arm64 1.3.2-5build3 [99.5 kB]
+#10 21.30 Get:67 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 python3-gi arm64 3.48.2-1 [233 kB]
+#10 21.39 Get:68 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 networkd-dispatcher all 2.2.4-1 [15.5 kB]
+#10 21.49 Get:69 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 shared-mime-info arm64 2.4-4 [472 kB]
+#10 21.68 Get:70 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 systemd-resolved arm64 255.4-1ubuntu8.19 [291 kB]
+#10 21.77 Get:71 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 systemd-timesyncd arm64 255.4-1ubuntu8.19 [34.8 kB]
+#10 21.84 Get:72 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 xdg-user-dirs arm64 0.18-1build1 [18.4 kB]
+#10 21.92 Get:73 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 xkb-data all 2.41-2ubuntu1.1 [397 kB]
+#10 22.01 Get:74 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libuv1t64 arm64 1.48.0-1.1build1 [95.3 kB]
+#10 22.19 Get:75 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libedit2 arm64 3.1-20230828-1build1 [97.5 kB]
+#10 22.31 Get:76 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 liblmdb0 arm64 0.9.31-1build1 [48.1 kB]
+#10 22.39 Get:77 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libmaxminddb0 arm64 1.9.1-1build1 [24.6 kB]
+#10 22.50 Get:78 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libnghttp2-14 arm64 1.59.0-1ubuntu0.5 [74.9 kB]
+#10 22.59 Get:79 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 bind9-libs arm64 1:9.18.39-0ubuntu0.24.04.9 [1224 kB]
+#10 22.82 Get:80 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 bind9-host arm64 1:9.18.39-0ubuntu0.24.04.9 [50.1 kB]
+#10 23.01 Get:81 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 bind9-dnsutils arm64 1:9.18.39-0ubuntu0.24.04.9 [156 kB]
+#10 23.08 Get:82 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libcbor0.10 arm64 0.10.2-1.2ubuntu2 [26.0 kB]
+#10 23.17 Get:83 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libdrm-common all 2.4.125-1ubuntu0.1~24.04.2 [9250 B]
+#10 23.23 Get:84 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libdrm2 arm64 2.4.125-1ubuntu0.1~24.04.2 [42.9 kB]
+#10 23.44 Get:85 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libfido2-1 arm64 1.14.0-1build3 [82.5 kB]
+#10 23.53 Get:86 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libnuma1 arm64 2.0.18-1ubuntu0.24.04.1 [23.7 kB]
+#10 23.62 Get:87 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libpng16-16t64 arm64 1.6.43-5ubuntu0.7 [187 kB]
+#10 23.73 Get:88 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libpsl5t64 arm64 0.21.2-1.1build1 [57.4 kB]
+#10 23.84 Get:89 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libsensors-config all 1:3.6.0-9build1 [5546 B]
+#10 23.91 Get:90 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libsensors5 arm64 1:3.6.0-9build1 [27.0 kB]
+#10 23.99 Get:91 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libusb-1.0-0 arm64 2:1.0.27-1 [54.1 kB]
+#10 24.06 Get:92 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libxau6 arm64 1:1.0.9-1build6 [7264 B]
+#10 24.13 Get:93 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libxdmcp6 arm64 1:1.1.3-0ubuntu6 [10.4 kB]
+#10 24.20 Get:94 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libxcb1 arm64 1.15-1ubuntu2 [49.4 kB]
+#10 24.28 Get:95 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libx11-data all 2:1.8.7-1ubuntu0.1 [116 kB]
+#10 24.43 Get:96 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libx11-6 arm64 2:1.8.7-1ubuntu0.1 [651 kB]
+#10 24.57 Get:97 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libxext6 arm64 2:1.3.4-1build2 [30.4 kB]
+#10 24.64 Get:98 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libxkbcommon0 arm64 1.6.0-1build1 [122 kB]
+#10 24.71 Get:99 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libxmuu1 arm64 2:1.1.3-3build2 [9140 B]
+#10 24.79 Get:100 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 manpages all 6.7-2 [1384 kB]
+#10 25.09 Get:101 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 nano arm64 7.2-2ubuntu0.2 [281 kB]
+#10 25.19 Get:102 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 openssh-client arm64 1:9.6p1-3ubuntu13.20 [891 kB]
+#10 25.29 Get:103 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 publicsuffix all 20231001.0357-0.1 [129 kB]
+#10 25.39 Get:104 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 xauth arm64 1:1.1.2-1build1 [25.3 kB]
+#10 25.45 Get:105 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libgdk-pixbuf2.0-common all 2.42.10+dfsg-3ubuntu3.3 [8302 B]
+#10 25.53 Get:106 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libjpeg-turbo8 arm64 2.1.5-2ubuntu2 [163 kB]
+#10 25.61 Get:107 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libjpeg8 arm64 8c-2ubuntu11 [2148 B]
+#10 25.70 Get:108 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libdeflate0 arm64 1.19-1build1.1 [43.5 kB]
+#10 25.79 Get:109 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libjbig0 arm64 2.1-6.1ubuntu2 [29.3 kB]
+#10 25.87 Get:110 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 liblerc4 arm64 4.0.0+ds-4ubuntu2 [154 kB]
+#10 25.99 Get:111 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libsharpyuv0 arm64 1.3.2-0.4build3 [14.5 kB]
+#10 26.08 Get:112 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libwebp7 arm64 1.3.2-0.4build3 [191 kB]
+#10 26.14 Get:113 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libtiff6 arm64 4.5.1+git230720-4ubuntu2.7 [194 kB]
+#10 26.31 Get:114 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libgdk-pixbuf-2.0-0 arm64 2.42.10+dfsg-3ubuntu3.3 [146 kB]
+#10 26.39 Get:115 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 gtk-update-icon-cache arm64 3.24.41-4ubuntu1.3 [52.2 kB]
+#10 26.51 Get:116 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 hicolor-icon-theme all 0.17-2 [9976 B]
+#10 26.65 Get:117 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 humanity-icon-theme all 0.6.16 [1282 kB]
+#10 26.94 Get:118 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 ubuntu-mono all 24.04-0ubuntu1 [151 kB]
+#10 27.02 Get:119 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 adwaita-icon-theme all 46.0-1 [723 kB]
+#10 27.15 Get:120 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 alsa-topology-conf all 1.2.5.1-2 [15.5 kB]
+#10 27.21 Get:121 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libasound2-data all 1.2.11-1ubuntu0.6 [21.8 kB]
+#10 27.27 Get:122 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libasound2t64 arm64 1.2.11-1ubuntu0.6 [388 kB]
+#10 27.40 Get:123 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 alsa-ucm-conf all 1.2.10-1ubuntu5.16 [70.4 kB]
+#10 27.54 Get:124 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 at-spi2-common all 2.52.0-1build1 [8674 B]
+#10 27.61 Get:125 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libxi6 arm64 2:1.8.1-1ubuntu0.1 [32.9 kB]
+#10 27.68 Get:126 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libatspi2.0-0t64 arm64 2.52.0-1build1 [80.9 kB]
+#10 27.74 Get:127 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 x11-common all 1:7.7+23ubuntu3 [21.7 kB]
+#10 27.81 Get:128 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libxtst6 arm64 2:1.2.3-1.1ubuntu0.1 [12.9 kB]
+#10 27.88 Get:129 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libdconf1 arm64 0.40.0-4ubuntu0.1 [39.9 kB]
+#10 27.94 Get:130 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 dconf-service arm64 0.40.0-4ubuntu0.1 [27.0 kB]
+#10 28.08 Get:131 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 dconf-gsettings-backend arm64 0.40.0-4ubuntu0.1 [22.0 kB]
+#10 28.14 Get:132 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 session-migration arm64 0.3.9build1 [8958 B]
+#10 28.22 Get:133 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 gsettings-desktop-schemas all 46.1-0ubuntu1 [35.6 kB]
+#10 28.28 Get:134 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 at-spi2-core arm64 2.52.0-1build1 [55.8 kB]
+#10 28.35 Get:135 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libbrotli1 arm64 1.1.0-2ubuntu0.1 [340 kB]
+#10 28.42 Get:136 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libsasl2-modules-db arm64 2.1.28+dfsg1-5ubuntu3.2 [21.7 kB]
+#10 28.53 Get:137 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libsasl2-2 arm64 2.1.28+dfsg1-5ubuntu3.2 [54.7 kB]
+#10 28.61 Get:138 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libldap2 arm64 2.6.10+dfsg-0ubuntu0.24.04.1 [196 kB]
+#10 28.69 Get:139 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 librtmp1 arm64 2.4+20151223.gitfa8646d.1-2build7 [57.8 kB]
+#10 28.75 Get:140 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libssh-4 arm64 0.10.6-2ubuntu0.6 [193 kB]
+#10 28.84 Get:141 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libcurl4t64 arm64 8.5.0-2ubuntu10.16 [337 kB]
+#10 28.95 Get:142 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 curl arm64 8.5.0-2ubuntu10.16 [222 kB]
+#10 29.02 Get:143 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 gpgconf arm64 2.4.4-2ubuntu17.6 [103 kB]
+#10 29.19 Get:144 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libksba8 arm64 1.6.6-1build1 [119 kB]
+#10 29.26 Get:145 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 dirmngr arm64 2.4.4-2ubuntu17.6 [316 kB]
+#10 29.39 Get:146 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 dnsutils all 1:9.18.39-0ubuntu0.24.04.9 [3684 B]
+#10 29.53 Get:147 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libaom3 arm64 3.8.2-2ubuntu0.2 [1620 kB]
+#10 29.79 Get:148 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 libva2 arm64 2.20.0-2ubuntu0.2 [66.7 kB]
+#10 29.89 Get:149 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 libva-drm2 arm64 2.20.0-2ubuntu0.2 [7076 B]
+#10 30.09 Get:150 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libx11-xcb1 arm64 2:1.8.7-1ubuntu0.1 [7870 B]
+#10 30.16 Get:151 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libxcb-dri3-0 arm64 1.15-1ubuntu2 [7196 B]
+#10 30.28 Get:152 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libxfixes3 arm64 1:6.0.0-2build1 [11.2 kB]
+#10 30.44 Get:153 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 libva-x11-2 arm64 2.20.0-2ubuntu0.2 [12.1 kB]
+#10 30.60 Get:154 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libvdpau1 arm64 1.5-2build1 [26.4 kB]
+#10 30.73 Get:155 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 ocl-icd-libopencl1 arm64 2.3.2-1build1 [37.6 kB]
+#10 30.83 Get:156 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libavutil58 arm64 7:6.1.1-3ubuntu5 [388 kB]
+#10 31.00 Get:157 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libfreetype6 arm64 2.13.2+dfsg-1ubuntu0.2 [393 kB]
+#10 31.15 Get:158 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 fonts-dejavu-mono all 2.37-8 [502 kB]
+#10 31.31 Get:159 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 fonts-dejavu-core all 2.37-8 [835 kB]
+#10 31.47 Get:160 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 fontconfig-config arm64 2.15.0-1.1ubuntu2 [37.4 kB]
+#10 31.68 Get:161 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libfontconfig1 arm64 2.15.0-1.1ubuntu2 [142 kB]
+#10 31.82 Get:162 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libpixman-1-0 arm64 0.42.2-1build1 [204 kB]
+#10 31.91 Get:163 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libxcb-render0 arm64 1.15-1ubuntu2 [16.6 kB]
+#10 32.04 Get:164 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libxcb-shm0 arm64 1.15-1ubuntu2 [5876 B]
+#10 32.14 Get:165 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libxrender1 arm64 1:0.9.10-1.1ubuntu0.1 [18.9 kB]
+#10 32.26 Get:166 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libcairo2 arm64 1.18.0-3build1 [555 kB]
+#10 32.43 Get:167 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libcodec2-1.2 arm64 1.2.0-2build1 [8996 kB]
+#10 34.32 Get:168 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libdav1d7 arm64 1.4.1-1build1 [298 kB]
+#10 34.52 Get:169 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libgsm1 arm64 1.0.22-1build1 [27.0 kB]
+#10 34.65 Get:170 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libhwy1t64 arm64 1.0.7-8.1build1 [437 kB]
+#10 34.94 Get:171 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 liblcms2-2 arm64 2.14-2ubuntu0.1 [161 kB]
+#10 35.04 Get:172 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 libjxl0.7 arm64 0.7.0-10.2ubuntu6.1 [690 kB]
+#10 35.18 Get:173 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libmp3lame0 arm64 3.100-6build1 [141 kB]
+#10 35.30 Get:174 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libopenjp2-7 arm64 2.5.0-2ubuntu0.6 [171 kB]
+#10 35.40 Get:175 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libopus0 arm64 1.4-1build1 [198 kB]
+#10 35.54 Get:176 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 librav1e0 arm64 0.7.1-2 [760 kB]
+#10 35.82 Get:177 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libcairo-gobject2 arm64 1.18.0-3build1 [127 kB]
+#10 35.94 Get:178 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 fontconfig arm64 2.15.0-1.1ubuntu2 [190 kB]
+#10 36.03 Get:179 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libgraphite2-3 arm64 1.3.14-2ubuntu0.24.04.1 [71.1 kB]
+#10 36.11 Get:180 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libharfbuzz0b arm64 8.3.0-2ubuntu0.1 [464 kB]
+#10 36.21 Get:181 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libthai-data all 0.1.29-2build1 [158 kB]
+#10 36.32 Get:182 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libdatrie1 arm64 0.2.13-3build1 [19.2 kB]
+#10 36.38 Get:183 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libthai0 arm64 0.1.29-2build1 [18.2 kB]
+#10 36.47 Get:184 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libpango-1.0-0 arm64 1.52.1+ds-1build1 [228 kB]
+#10 36.56 Get:185 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libpangoft2-1.0-0 arm64 1.52.1+ds-1build1 [42.0 kB]
+#10 36.63 Get:186 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libpangocairo-1.0-0 arm64 1.52.1+ds-1build1 [27.4 kB]
+#10 36.76 Get:187 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 librsvg2-2 arm64 2.58.0+dfsg-1ubuntu0.1 [2037 kB]
+#10 37.16 Get:188 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libshine3 arm64 3.1.1-2build1 [25.8 kB]
+#10 37.25 Get:189 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libsnappy1v5 arm64 1.1.10-1build1 [28.6 kB]
+#10 37.37 Get:190 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libspeex1 arm64 1.2.1-2ubuntu2.24.04.2 [56.3 kB]
+#10 37.46 Get:191 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libsvtav1enc1d1 arm64 1.7.0+dfsg-2build1 [1276 kB]
